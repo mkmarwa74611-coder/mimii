@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0b0000;
+overflow:hidden;
+font-family:Georgia,serif;
+}
+
+audio{display:none;}
+
+.book{
+width:370px;
+height:560px;
+position:relative;
+perspective:2000px;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+background:#fff;
+border-radius:15px;
+padding:25px;
+box-shadow:0 0 40px rgba(255,0,0,.2);
+transform-origin:left;
+transition:1s;
+cursor:pointer;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.page.flipped{
+transform:rotateY(-180deg);
+}
+
+h1{color:#8b0000;}
+.small{color:#5a0000;}
+
+.tap{
+position:absolute;
+bottom:10px;
+font-size:12px;
+opacity:.5;
+}
+
+img{
+width:95%;
+border-radius:15px;
+box-shadow:0 0 25px rgba(255,0,0,.4);
+}
+
+.heart{
+position:absolute;
+color:red;
+animation:float 6s linear infinite;
+opacity:.6;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0.5);}
+100%{transform:translateY(-10vh) scale(1.5);}
+}
+
+.bigHeart{
+font-size:90px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+50%{transform:scale(1.2);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC (اختياري) -->
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HEARTS -->
+<script>
+for(let i=0;i<20;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(10+Math.random()*30)+"px";
+h.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(h);
+}
+</script>
+
+<div class="book">
+
+<!-- PAGE 1 -->
+<div class="page">
+<h1>Happy Birthday My Love ❤️</h1>
+<p class="small">For my beautiful Mili</p>
+<div class="tap">Tap to continue</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+<h1>Special Day ❤️</h1>
+<p class="small">A day written in love</p>
+<div class="tap">Tap to continue</div>
+</div>
+
+<!-- PAGE 3 IMAGE -->
+<div class="page">
+<h1>Our Memory ❤️</h1>
+
+<img src="https://i.ibb.co/0RNmMTXW/widgetable-1773134965091.jpg" alt="memory">
+
+<div class="tap">Tap to continue</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+<h1>To my favourite person</h1>
+<p class="small">in my life, Mili ❤️</p>
+<div class="tap">Tap to continue</div>
+</div>
+
+<!-- PAGE 5 MESSAGE -->
+<div class="page">
+<h2 style="color:#8b0000">My Love ❤️</h2>
+
+<p style="font-size:15px;color:#4b0000;line-height:1.8">
+
+اتمنى عيد ميلادك يكون أجمل يوم بحياتك 💖<br><br>
+
+قريب نكمل سنة مع بعض، وأتمنى أكون دايم معك  
+في حلو أيامك وصعبها، أحبك أكثر مما تتخيل ❤️
+
+</p>
+
+<div class="tap">Tap to continue</div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page">
+<div class="bigHeart">❤️</div>
+<h1>I Love You</h1>
+<p class="small">Forever & Always</p>
+</div>
+
+</div>
+
+<script>
+const pages=document.querySelectorAll(".page");
+let i=0;
+
+pages.forEach((p,index)=>{
+p.style.zIndex=pages.length-index;
+});
+
+document.body.addEventListener("click",()=>{
+if(i<pages.length){
+pages[i].classList.add("flipped");
+i++;
+}
+});
+</script>
+
+</body>
+</html>
